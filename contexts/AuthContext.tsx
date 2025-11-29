@@ -1,6 +1,12 @@
 import createContextHook from '@nkzw/create-context-hook';
 import { useCallback, useMemo, useState } from 'react';
 
+const ROLE_IMAGES = {
+  patient: 'https://cdn-icons-png.flaticon.com/512/3001/3001764.png',
+  doctor: 'https://cdn-icons-png.flaticon.com/512/3774/3774299.png',
+  assistant: 'https://www.kindpng.com/picc/m/66-663423_virtual-assistant-png-transparent-png.png'
+};
+
 export type UserRole = 'patient' | 'doctor' | 'assistant';
 
 export interface User {
@@ -11,6 +17,10 @@ export interface User {
   photo?: string;
   phone?: string;
   specialty?: string;
+
+  // ✅ Added fields
+  age?: number;
+  gender?: string;
 }
 
 const MOCK_USERS: User[] = [
@@ -20,7 +30,7 @@ const MOCK_USERS: User[] = [
     email: 'sarah@example.com',
     role: 'patient',
     phone: '+1 234 567 8901',
-    photo: 'https://i.pravatar.cc/150?img=1',
+    photo: 'https://cdn-icons-png.flaticon.com/512/4648/4648273.png',
   },
   {
     id: 'patient-2',
@@ -28,7 +38,7 @@ const MOCK_USERS: User[] = [
     email: 'michael@example.com',
     role: 'patient',
     phone: '+1 234 567 8902',
-    photo: 'https://i.pravatar.cc/150?img=3',
+    photo: 'https://cdn-icons-png.flaticon.com/512/3001/3001764.png',
   },
   {
     id: 'doctor-1',
@@ -37,15 +47,15 @@ const MOCK_USERS: User[] = [
     role: 'doctor',
     specialty: 'Dermatology & Aesthetic Medicine',
     phone: '+1 234 567 9000',
-    photo: 'https://i.pravatar.cc/150?img=12',
+    photo: 'https://cdn-icons-png.flaticon.com/512/3774/3774299.png',
   },
   {
     id: 'assistant-1',
-    name: 'Emma Williams',
+    name: 'Assistant',
     email: 'assistant@clinic.com',
     role: 'assistant',
     phone: '+1 234 567 9100',
-    photo: 'https://i.pravatar.cc/150?img=5',
+    photo: 'https://www.kindpng.com/picc/m/66-663423_virtual-assistant-png-transparent-png.png'
   },
 ];
 
@@ -62,20 +72,19 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
 
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
-    
-    await new Promise(resolve => setTimeout(resolve, 800));
-    
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
     const credentials = MOCK_CREDENTIALS[email.toLowerCase()];
-    
+
     if (credentials && credentials.password === password) {
-      const foundUser = MOCK_USERS.find(u => u.id === credentials.userId);
+      const foundUser = MOCK_USERS.find((u) => u.id === credentials.userId);
       if (foundUser) {
         setUser(foundUser);
         setIsLoading(false);
         return true;
       }
     }
-    
+
     setIsLoading(false);
     return false;
   }, []);
@@ -84,39 +93,56 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
     setUser(null);
   }, []);
 
-  const register = useCallback(async (
-    name: string,
-    email: string,
-    password: string,
-    phone: string
-  ): Promise<boolean> => {
-    setIsLoading(true);
-    
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    const newUser: User = {
-      id: `patient-${Date.now()}`,
-      name,
-      email,
-      role: 'patient',
-      phone,
-      photo: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70)}`,
-    };
-    
-    MOCK_USERS.push(newUser);
-    MOCK_CREDENTIALS[email.toLowerCase()] = { password, userId: newUser.id };
-    
-    setUser(newUser);
-    setIsLoading(false);
-    return true;
-  }, []);
+  const register = useCallback(
+    async (
+      name: string,
+      email: string,
+      password: string,
+      phone: string,
+      age?: string | number,
+      gender?: string
+    ): Promise<boolean> => {
+      setIsLoading(true);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  return useMemo(() => ({
-    user,
-    isLoading,
-    isAuthenticated: !!user,
-    login,
-    logout,
-    register,
-  }), [user, isLoading, login, logout, register]);
+      // ✅ Dynamic gender-based icons
+      const maleIcon = "https://cdn-icons-png.flaticon.com/512/3001/3001764.png";
+      const femaleIcon = "https://cdn-icons-png.flaticon.com/512/4648/4648273.png";
+
+      const newUser: User = {
+        id: `patient-${Date.now()}`,
+        name,
+        email,
+        role: 'patient',
+        phone,
+
+        // ✅ New fields
+        gender: gender ?? undefined,
+        age: age !== undefined ? Number(age) : undefined,
+
+        // ✅ Gender-based photo logic
+        photo: gender === "female" ? femaleIcon : maleIcon,
+      };
+
+      MOCK_USERS.push(newUser);
+      MOCK_CREDENTIALS[email.toLowerCase()] = { password, userId: newUser.id };
+
+      setUser(newUser);
+      setIsLoading(false);
+      return true;
+    },
+    []
+  );
+
+  return useMemo(
+    () => ({
+      user,
+      isLoading,
+      isAuthenticated: !!user,
+      login,
+      logout,
+      register,
+    }),
+    [user, isLoading, login, logout, register]
+  );
 });

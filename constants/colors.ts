@@ -1,10 +1,10 @@
 export default {
-  primary: '#2A9D8F',
-  primaryLight: '#48C9B0',
-  primaryDark: '#1F7A6F',
+  primary: '#7C93C3',
+  primaryLight: '#55679C',
+  primaryDark: '#1E2A5E',
   
-  secondary: '#E9C46A',
-  secondaryLight: '#F4D58D',
+  secondary: '#7C93C3',
+  secondaryLight: '#E1D7B7',
   
   cream: '#FAF9F6',
   white: '#FFFFFF',
@@ -13,8 +13,8 @@ export default {
   mint: '#D4EDDA',
   mintLight: '#E8F5E9',
   
-  gold: '#D4AF37',
-  goldLight: '#E5C158',
+  gold: '#7C93C3',
+  goldLight: '#E1D7B7',
   
   text: {
     primary: '#1A1A1A',
@@ -24,12 +24,12 @@ export default {
   },
   
   status: {
-    success: '#28A745',
-    warning: '#FFC107',
+    success: '#7C93C3',
+    warning: '#DC3545',
     error: '#DC3545',
     pending: '#FF9800',
-    completed: '#4CAF50',
-    canceled: '#9E9E9E',
+    completed: '#7C93C3',
+    canceled: '#DC3545',
   },
   
   background: {

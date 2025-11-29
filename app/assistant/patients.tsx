@@ -1,12 +1,12 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
+import Colors from '@/constants/colors';
 import { Stack } from 'expo-router';
 import { User } from 'lucide-react-native';
+import React from 'react';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Colors from '@/constants/colors';
 
 const MOCK_PATIENTS = [
-  { id: '1', name: 'Sarah Johnson', phone: '+1 234 567 8901', photo: 'https://i.pravatar.cc/150?img=1' },
+  { id: '1', name: 'Sarah Johnson', phone: '+1 234 567 8901', photo: 'https://cdn-icons-png.flaticon.com/512/4648/4648273.png' },
   { id: '2', name: 'Michael Chen', phone: '+1 234 567 8902', photo: 'https://i.pravatar.cc/150?img=3' },
 ];
 

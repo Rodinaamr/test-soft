@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Luxury Med Clinic System",
-    "slug": "luxury-med-clinic-system",
+    "name": "Wahid Lotfy Clinics",
+    "slug": "Wahid-Lotfy-Clinics",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -15,14 +15,14 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.rork.luxury-med-clinic-system"
+      "bundleIdentifier": "app.rork.Wahid-Lotfy-Clinics"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "app.rork.luxury_med_clinic_system"
+      "package": "app.rork.Wahid_Lotfy_Clinics"
     },
     "web": {
       "favicon": "./assets/images/favicon.png"

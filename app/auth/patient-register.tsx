@@ -5,16 +5,16 @@ import { Stack, useRouter } from 'expo-router';
 import { ArrowRight, Lock, Mail, Phone, User } from 'lucide-react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-    Alert,
-    Animated,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Alert,
+  Animated,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -28,6 +28,8 @@ export default function PatientRegisterPage() {
   const [phone, setPhone] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [confirmPassword, setConfirmPassword] = useState<string>('');
+  const [age, setAge] = useState<string>('');
+  const [gender, setGender] = useState<string>(''); // ✅
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -40,7 +42,7 @@ export default function PatientRegisterPage() {
   }, [fadeAnim]);
 
   const handleRegister = async () => {
-    if (!name || !email || !phone || !password || !confirmPassword) {
+    if (!name || !email || !phone || !password || !confirmPassword || !age || !gender) {
       Alert.alert('Error', 'Please fill in all fields');
       return;
     }
@@ -55,7 +57,12 @@ export default function PatientRegisterPage() {
       return;
     }
 
-    const success = await register(name, email, password, phone);
+    if (isNaN(Number(age)) || Number(age) < 1) {
+      Alert.alert('Error', 'Please enter a valid age');
+      return;
+    }
+
+    const success = await register(name, email, password, phone, age, gender);
 
     if (success) {
       router.replace('/patient/dashboard' as any);
@@ -88,11 +95,10 @@ export default function PatientRegisterPage() {
               </View>
 
               <Text style={styles.title}>Create Account</Text>
-              <Text style={styles.subtitle}>
-                Join us for premium dermatological care
-              </Text>
+              <Text style={styles.subtitle}>Join us for premium dermatological care</Text>
 
               <View style={styles.card}>
+                {/* Name */}
                 <View style={styles.inputContainer}>
                   <User size={20} color={Colors.text.secondary} />
                   <TextInput
@@ -101,10 +107,10 @@ export default function PatientRegisterPage() {
                     placeholderTextColor={Colors.text.light}
                     value={name}
                     onChangeText={setName}
-                    autoCapitalize="words"
                   />
                 </View>
 
+                {/* Email */}
                 <View style={styles.inputContainer}>
                   <Mail size={20} color={Colors.text.secondary} />
                   <TextInput
@@ -115,10 +121,10 @@ export default function PatientRegisterPage() {
                     onChangeText={setEmail}
                     keyboardType="email-address"
                     autoCapitalize="none"
-                    autoComplete="email"
                   />
                 </View>
 
+                {/* Phone */}
                 <View style={styles.inputContainer}>
                   <Phone size={20} color={Colors.text.secondary} />
                   <TextInput
@@ -131,6 +137,59 @@ export default function PatientRegisterPage() {
                   />
                 </View>
 
+                {/* Age */}
+                <View style={styles.inputContainer}>
+                  <User size={20} color={Colors.text.secondary} />
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Age"
+                    placeholderTextColor={Colors.text.light}
+                    value={age}
+                    onChangeText={setAge}
+                    keyboardType="numeric"
+                  />
+                </View>
+
+                {/* ✅ Gender Buttons */}
+                <Text style={styles.genderLabel}>Select Gender</Text>
+
+                <View style={styles.genderRow}>
+                  <Pressable
+                    onPress={() => setGender("male")}
+                    style={[
+                      styles.genderButton,
+                      gender === "male" && styles.genderButtonSelected,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.genderText,
+                        gender === "male" && styles.genderTextSelected,
+                      ]}
+                    >
+                      Male
+                    </Text>
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => setGender("female")}
+                    style={[
+                      styles.genderButton,
+                      gender === "female" && styles.genderButtonSelected,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.genderText,
+                        gender === "female" && styles.genderTextSelected,
+                      ]}
+                    >
+                      Female
+                    </Text>
+                  </Pressable>
+                </View>
+
+                {/* Password */}
                 <View style={styles.inputContainer}>
                   <Lock size={20} color={Colors.text.secondary} />
                   <TextInput
@@ -140,10 +199,10 @@ export default function PatientRegisterPage() {
                     value={password}
                     onChangeText={setPassword}
                     secureTextEntry
-                    autoCapitalize="none"
                   />
                 </View>
 
+                {/* Confirm Password */}
                 <View style={styles.inputContainer}>
                   <Lock size={20} color={Colors.text.secondary} />
                   <TextInput
@@ -153,10 +212,10 @@ export default function PatientRegisterPage() {
                     value={confirmPassword}
                     onChangeText={setConfirmPassword}
                     secureTextEntry
-                    autoCapitalize="none"
                   />
                 </View>
 
+                {/* Register Button */}
                 <Pressable
                   style={({ pressed }) => [
                     styles.registerButton,
@@ -168,8 +227,6 @@ export default function PatientRegisterPage() {
                   <LinearGradient
                     colors={[Colors.primary, Colors.primaryDark]}
                     style={styles.buttonGradient}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
                   >
                     <Text style={styles.registerButtonText}>
                       {isLoading ? 'Creating Account...' : 'Create Account'}
@@ -182,10 +239,10 @@ export default function PatientRegisterPage() {
 
                 <Pressable onPress={() => router.back()}>
                   <Text style={styles.linkText}>
-                    Already have an account?{' '}
-                    <Text style={styles.linkBold}>Login</Text>
+                    Already have an account? <Text style={styles.linkBold}>Login</Text>
                   </Text>
                 </Pressable>
+
               </View>
             </Animated.View>
           </ScrollView>
@@ -196,12 +253,8 @@ export default function PatientRegisterPage() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  keyboardView: {
-    flex: 1,
-  },
+  container: { flex: 1 },
+  keyboardView: { flex: 1 },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
@@ -221,22 +274,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     marginBottom: 24,
-    shadowColor: Colors.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 6,
   },
   title: {
     fontSize: 28,
-    fontWeight: '700' as const,
-    color: Colors.text.primary,
+    fontWeight: '700',
     textAlign: 'center',
-    marginBottom: 8,
   },
   subtitle: {
     fontSize: 14,
-    color: Colors.text.secondary,
     textAlign: 'center',
     marginBottom: 32,
   },
@@ -244,11 +289,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 20,
     padding: 24,
-    shadowColor: Colors.shadow.medium,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
-    elevation: 5,
   },
   inputContainer: {
     flexDirection: 'row',
@@ -257,34 +297,64 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
-    marginBottom: 16,
     borderWidth: 1,
     borderColor: Colors.border.light,
+    marginBottom: 16,
   },
-  input: {
-    flex: 1,
-    marginLeft: 12,
-    fontSize: 16,
+  input: { flex: 1, marginLeft: 12, fontSize: 16 },
+
+  // ✅ Gender Styles
+  genderLabel: {
+    fontSize: 15,
+    fontWeight: '600',
     color: Colors.text.primary,
+    marginBottom: 10,
+    marginLeft: 4,
   },
+  genderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 18,
+  },
+  genderButton: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.border.light,
+    backgroundColor: Colors.offWhite,
+    alignItems: 'center',
+    marginHorizontal: 5,
+  },
+  genderButtonSelected: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primaryDark,
+  },
+  genderText: {
+    fontSize: 15,
+    color: Colors.text.secondary,
+  },
+  genderTextSelected: {
+    color: Colors.white,
+    fontWeight: '600',
+  },
+
   registerButton: {
     borderRadius: 12,
     overflow: 'hidden',
     marginTop: 8,
   },
-  buttonPressed: {
-    opacity: 0.9,
-  },
+  buttonPressed: { opacity: 0.9 },
   buttonGradient: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
     paddingVertical: 16,
     gap: 8,
   },
   registerButtonText: {
     fontSize: 16,
-    fontWeight: '600' as const,
+    fontWeight: '600',
     color: Colors.white,
   },
   divider: {
@@ -292,13 +362,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border.light,
     marginVertical: 20,
   },
-  linkText: {
-    fontSize: 14,
-    color: Colors.text.secondary,
-    textAlign: 'center',
-  },
-  linkBold: {
-    color: Colors.primary,
-    fontWeight: '600' as const,
-  },
+  linkText: { textAlign: 'center' },
+  linkBold: { fontWeight: '600' },
 });

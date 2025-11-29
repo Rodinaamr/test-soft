@@ -1,3 +1,35 @@
+export interface Medication {
+  id: string;
+  name: string;
+  dosage: string;
+  type: 'tablet' | 'cream' | 'injection' | 'syrup';
+  notes?: string;
+}
+
+export interface PrescriptionAttachment {
+  uri: string;
+  name: string;
+  mimeType?: string;
+  size?: number;
+}
+
+export interface Prescription {
+  id: string;
+  patientId: string;
+  patientName: string;
+  doctorId: string;
+  doctorName: string;
+  date: string;
+  notes: string;
+  attachment?: PrescriptionAttachment;
+}
+
+export const MOCK_PRESCRIPTIONS: Prescription[] = [];
+
+export function addPrescription(p: Prescription) {
+  MOCK_PRESCRIPTIONS.push(p);
+}
+
 export const SPECIALTIES = [
   'Dermatology',
   'Cosmetic Dermatology',
@@ -35,17 +67,10 @@ export interface Report {
   date: string;
   title: string;
   summary: string;
-  diagnosis: string;
+  diagnosis: string; // patient status/case
   treatment: string;
   medications: Medication[];
-}
-
-export interface Medication {
-  id: string;
-  name: string;
-  dosage: string;
-  type: 'tablet' | 'cream' | 'injection' | 'syrup';
-  notes?: string;
+  progressPhotos?: { before: string; after?: string }[];
 }
 
 export interface Payment {
@@ -120,7 +145,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     time: '10:30',
     status: 'completed',
     isEmergency: false,
-    notes: 'Completed successfully. Follow-up recommended in 3 weeks.',
+    notes: 'Completed successfully.',
   },
 ];
 
@@ -132,24 +157,35 @@ export const MOCK_REPORTS: Report[] = [
     doctorId: 'doctor-1',
     doctorName: 'Dr. Wahid Lotfy',
     date: '2025-10-15',
-    title: 'Cosmetic Dermatology Consultation',
-    summary: 'Patient presented with concerns about skin texture and fine lines. Recommended treatment plan initiated.',
-    diagnosis: 'Mild photoaging with textural irregularities',
-    treatment: 'Prescribed topical retinoid and chemical peel series. Patient advised to use SPF 50+ daily.',
+    title: 'Acne Treatment',
+    summary: 'Moderate acne on cheeks.',
+    diagnosis: 'Acne',
+    treatment: 'Tretinoin + Clindamycin',
     medications: [
-      {
-        id: 'med-1',
-        name: 'Tretinoin 0.025%',
-        dosage: 'Apply thin layer at night',
-        type: 'cream',
-        notes: 'Start with 2-3 times per week, gradually increase',
-      },
-      {
-        id: 'med-2',
-        name: 'Hyaluronic Acid Serum',
-        dosage: 'Apply twice daily',
-        type: 'cream',
-      },
+      { id: 'med-1', name: 'Tretinoin 0.025%', dosage: 'Apply at night', type: 'cream' },
+      { id: 'med-2', name: 'Clindamycin 1%', dosage: 'Apply twice daily', type: 'cream' },
+    ],
+    progressPhotos: [
+      { before: '/images/acne_before_1.jpg', after: '/images/acne_after_1.jpg' },
+      { before: '/images/acne_before_2.jpg' },
+    ],
+  },
+  {
+    id: 'rep-2',
+    patientId: 'patient-2',
+    patientName: 'Michael Chen',
+    doctorId: 'doctor-1',
+    doctorName: 'Dr. Wahid Lotfy',
+    date: '2025-10-16',
+    title: 'Skin Allergy Treatment',
+    summary: 'Red rash on arms and back.',
+    diagnosis: 'Skin Allergy',
+    treatment: 'Hydrocortisone Cream',
+    medications: [
+      { id: 'med-3', name: 'Hydrocortisone 1%', dosage: 'Apply twice daily', type: 'cream' },
+    ],
+    progressPhotos: [
+      { before: '/images/allergy_before.jpg', after: '/images/allergy_after.jpg' },
     ],
   },
 ];
@@ -159,19 +195,10 @@ export const MOCK_PAYMENTS: Payment[] = [
     id: 'pay-1',
     patientId: 'patient-1',
     patientName: 'Sarah Johnson',
-    treatmentName: 'Cosmetic Dermatology Consultation',
+    treatmentName: 'Consultation',
     amount: 350,
     date: '2025-10-15',
     status: 'paid',
-  },
-  {
-    id: 'pay-2',
-    patientId: 'patient-1',
-    patientName: 'Sarah Johnson',
-    treatmentName: 'Chemical Peel Treatment',
-    amount: 450,
-    date: '2025-10-20',
-    status: 'pending',
   },
 ];
 
@@ -181,27 +208,20 @@ export const MOCK_FEEDBACK: Feedback[] = [
     patientId: 'patient-1',
     patientName: 'Sarah Johnson',
     rating: 5,
-    comment: 'Exceptional service! Dr. Lotfy was professional and caring. The clinic ambiance is very calming.',
+    comment: 'Exceptional service!',
     date: '2025-10-16',
-  },
-  {
-    id: 'fb-2',
-    patientId: 'patient-2',
-    patientName: 'Michael Chen',
-    rating: 5,
-    comment: 'Best dermatology clinic I have ever visited. Highly recommend!',
-    date: '2025-09-20',
   },
 ];
 
 export const TIME_SLOTS = [
-  '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
-  '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
+  '09:00','09:30','10:00','10:30','11:00',
+  '11:30','12:00','12:30','13:00','13:30',
+  '14:00','14:30',
 ];
 
 export function isTimeSlotAvailable(date: string, time: string): boolean {
-  const existingAppointment = MOCK_APPOINTMENTS.find(
+  const existing = MOCK_APPOINTMENTS.find(
     apt => apt.date === date && apt.time === time && apt.status !== 'canceled'
   );
-  return !existingAppointment;
+  return !existing;
 }

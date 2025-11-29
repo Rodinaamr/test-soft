@@ -1,30 +1,30 @@
-import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Pressable,
-  TextInput,
-  Modal,
-} from 'react-native';
-import { Stack } from 'expo-router';
-import {
-  Search,
-  FileText,
-  Calendar,
-  User,
-  AlertCircle,
-  Heart,
-  Activity,
-  Thermometer,
-  X,
-  Pill,
-  Stethoscope,
-} from 'lucide-react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Colors from '@/constants/colors';
 import { MOCK_REPORTS, Report } from '@/constants/mockData';
+import { Stack } from 'expo-router';
+import {
+  Activity,
+  AlertCircle,
+  Calendar,
+  FileText,
+  Heart,
+  Pill,
+  Search,
+  Stethoscope,
+  Thermometer,
+  User,
+  X,
+} from 'lucide-react-native';
+import React, { useState } from 'react';
+import {
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface MedicalRecord extends Report {
   vitals: {

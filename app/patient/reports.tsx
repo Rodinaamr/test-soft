@@ -1,11 +1,11 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import Colors from '@/constants/colors';
+import { MOCK_REPORTS } from '@/constants/mockData';
+import { useAuth } from '@/contexts/AuthContext';
 import { Stack } from 'expo-router';
 import { FileText } from 'lucide-react-native';
+import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Colors from '@/constants/colors';
-import { useAuth } from '@/contexts/AuthContext';
-import { MOCK_REPORTS } from '@/constants/mockData';
 
 export default function ReportsPage() {
   const insets = useSafeAreaInsets();
