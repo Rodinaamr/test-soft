@@ -31,7 +31,8 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <GestureHandlerRootView>
-          <RootLayoutNav />
+          <RootLayoutNav />git remote add origin https://github.com/YOUR-USERNAME/test-soft.git
+
         </GestureHandlerRootView>
       </AuthProvider>
     </QueryClientProvider>
