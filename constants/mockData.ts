@@ -86,7 +86,7 @@ export interface Payment {
 export interface Feedback {
   id: string;
   patientId: string;
-  patientName: string;
+  patientName: string;  // This property still exists in the interface
   rating: number;
   comment: string;
   date: string;
@@ -103,7 +103,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     patientId: 'patient-1',
     patientName: 'Sarah Johnson',
     doctorId: 'doctor-1',
-    doctorName: 'Dr. Wahid Lotfy',
+    doctorName: ' Wahid Lotfy',
     specialty: 'Dermatology',
     date: getTodayDate(),
     time: '11:00',
@@ -115,7 +115,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     patientId: 'patient-2',
     patientName: 'Michael Chen',
     doctorId: 'doctor-1',
-    doctorName: 'Dr. Wahid Lotfy',
+    doctorName: ' Wahid Lotfy',
     specialty: 'Laser Treatment',
     date: getTodayDate(),
     time: '14:00',
@@ -127,7 +127,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     patientId: 'patient-1',
     patientName: 'Sarah Johnson',
     doctorId: 'doctor-1',
-    doctorName: 'Dr. Wahid Lotfy',
+    doctorName: ' Wahid Lotfy',
     specialty: 'Skin Allergy',
     date: getTodayDate(),
     time: '09:30',
@@ -139,7 +139,7 @@ export const MOCK_APPOINTMENTS: Appointment[] = [
     patientId: 'patient-1',
     patientName: 'Sarah Johnson',
     doctorId: 'doctor-1',
-    doctorName: 'Dr. Wahid Lotfy',
+    doctorName: 'Wahid Lotfy',
     specialty: 'Cosmetic Dermatology',
     date: '2025-10-15',
     time: '10:30',
@@ -155,7 +155,7 @@ export const MOCK_REPORTS: Report[] = [
     patientId: 'patient-1',
     patientName: 'Sarah Johnson',
     doctorId: 'doctor-1',
-    doctorName: 'Dr. Wahid Lotfy',
+    doctorName: ' Wahid Lotfy',
     date: '2025-10-15',
     title: 'Acne Treatment',
     summary: 'Moderate acne on cheeks.',
@@ -175,7 +175,7 @@ export const MOCK_REPORTS: Report[] = [
     patientId: 'patient-2',
     patientName: 'Michael Chen',
     doctorId: 'doctor-1',
-    doctorName: 'Dr. Wahid Lotfy',
+    doctorName: ' Wahid Lotfy',
     date: '2025-10-16',
     title: 'Skin Allergy Treatment',
     summary: 'Red rash on arms and back.',
@@ -202,14 +202,47 @@ export const MOCK_PAYMENTS: Payment[] = [
   },
 ];
 
+// UPDATED: Removed patient names from feedback
 export const MOCK_FEEDBACK: Feedback[] = [
   {
     id: 'fb-1',
     patientId: 'patient-1',
-    patientName: 'Sarah Johnson',
+    patientName: 'Anonymous',  // Changed from 'Sarah Johnson' to 'Anonymous'
     rating: 5,
     comment: 'Exceptional service!',
     date: '2025-10-16',
+  },
+  {
+    id: 'fb-2',
+    patientId: 'patient-2',
+    patientName: 'Anonymous',  // Changed to anonymous
+    rating: 4,
+    comment: 'Good experience, but waiting time could be improved.',
+    date: '2025-10-15',
+  },
+  {
+    id: 'fb-3',
+    patientId: 'patient-3',
+    patientName: 'Anonymous',  // Changed to anonymous
+    rating: 5,
+    comment: 'Very professional and caring. Felt listened to and well taken care of.',
+    date: '2025-10-14',
+  },
+  {
+    id: 'fb-4',
+    patientId: 'patient-4',
+    patientName: 'Anonymous',  // Changed to anonymous
+    rating: 3,
+    comment: 'Average experience. Could have been more attentive to my concerns.',
+    date: '2025-10-13',
+  },
+  {
+    id: 'fb-5',
+    patientId: 'patient-5',
+    patientName: 'Anonymous',  // Changed to anonymous
+    rating: 5,
+    comment: 'Outstanding care! Would highly recommend to anyone.',
+    date: '2025-10-12',
   },
 ];
 
